@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIエージェントの原理から実装・評価まで、12週間で学ぶ日本語教材">
+  <title>AIエージェント設計 学習ロードマップ</title>
+  <style>
+    :root{--ink:#171714;--paper:#f3efe5;--white:#fffdf8;--coral:#ef5a3c;--coral-dark:#bd402b;--olive:#7d8260;--olive-light:#d9ddc5;--line:#c9c2b3;--muted:#6e6a61;--sans:"Yu Gothic","Hiragino Kaku Gothic ProN",system-ui,sans-serif;--serif:"Yu Mincho","Hiragino Mincho ProN",serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(rgba(23,23,20,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(23,23,20,.025) 1px,transparent 1px),var(--paper);background-size:32px 32px;color:var(--ink);font-family:var(--sans);font-feature-settings:"palt";line-height:1.7}button,a,input,summary{font:inherit}a{color:inherit}button{cursor:pointer}::selection{background:var(--coral);color:#fff}.shell{margin:auto;max-width:1180px;padding:100px 22px}.nav{align-items:center;backdrop-filter:blur(12px);background:rgba(243,239,229,.92);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;min-height:64px;padding:8px max(18px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:20}.brand{align-items:center;display:flex;font:800 11px Arial,sans-serif;gap:10px;letter-spacing:.12em;text-decoration:none}.mark{align-items:center;background:var(--coral);color:#fff;display:flex;font:900 12px Arial,sans-serif;height:36px;justify-content:center;letter-spacing:-.04em;width:36px}.nav-links{display:flex;gap:24px}.nav-links a{font-size:12px;font-weight:800;text-underline-offset:5px}.print{background:transparent;border:1px solid var(--ink);font-size:11px;font-weight:800;padding:8px 13px}.hero{display:grid;gap:80px;grid-template-columns:1.2fr .8fr;min-height:670px;padding-top:110px}.eyebrow,.index{color:var(--coral-dark);font:900 10px Arial,sans-serif;letter-spacing:.2em;margin:0 0 18px}.hero h1{font-family:var(--serif);font-size:clamp(55px,7.2vw,96px);font-weight:600;letter-spacing:-.08em;line-height:1.08;margin:0}.hero h1 em{color:var(--coral);font-style:normal}.lead{font-size:17px;font-weight:600;line-height:2;margin:34px 0;max-width:660px}.cta{align-items:center;background:var(--coral);border:1px solid var(--coral);color:#fff;display:inline-flex;font-weight:800;gap:35px;min-height:52px;padding:11px 20px;text-decoration:none}.cover{align-self:center;background:var(--ink);box-shadow:18px 18px 0 var(--olive);color:var(--paper);min-height:460px;overflow:hidden;padding:25px;position:relative}.cover-label{border-bottom:1px solid #ffffff40;font:800 9px Arial,sans-serif;letter-spacing:.2em;padding-bottom:16px}.orbit{align-items:center;border:1px solid #ffffff66;border-radius:50%;display:flex;height:225px;justify-content:center;left:50%;position:absolute;top:90px;transform:translateX(-50%);width:225px}.orbit:before,.orbit:after{border:1px solid #ffffff2e;border-radius:50%;content:"";position:absolute}.orbit:before{height:155px;width:155px}.orbit:after{height:78px;width:78px}.orbit strong{color:var(--coral);font:900 31px Arial,sans-serif;z-index:2}.dot{background:var(--coral);border:4px solid var(--ink);border-radius:50%;height:18px;position:absolute;width:18px}.d1{right:17px;top:48px}.d2{bottom:4px;left:74px}.d3{left:-9px;top:105px}.stats{bottom:58px;display:grid;gap:10px;grid-template-columns:repeat(3,1fr);left:25px;position:absolute;right:25px}.stats div{border-top:1px solid #ffffff4d;padding-top:10px}.stats b{color:var(--coral);display:block;font:900 27px Arial,sans-serif;line-height:1}.stats span{color:#ffffff99;font:9px Arial,sans-serif}.thesis{align-items:stretch;background:var(--olive-light);border-bottom:1px solid var(--ink);border-top:1px solid var(--ink);display:grid;grid-template-columns:150px 1fr}.thesis span{align-items:center;background:var(--ink);color:var(--paper);display:flex;font:900 9px Arial,sans-serif;justify-content:center;letter-spacing:.17em}.thesis p{font-family:var(--serif);font-size:clamp(17px,2.2vw,26px);margin:0;padding:25px 5vw}.thesis strong{color:var(--coral-dark)}.heading{display:grid;gap:50px;grid-template-columns:1.6fr .7fr;margin-bottom:55px}.heading h2{font-family:var(--serif);font-size:clamp(34px,4.7vw,59px);font-weight:600;letter-spacing:-.06em;line-height:1.3;margin:0}.heading>p{border-left:2px solid var(--coral);color:var(--muted);font-size:14px;margin:32px 0 0;padding-left:16px}.loop{background:var(--ink);display:grid;gap:1px;grid-template-columns:repeat(3,1fr);padding:1px}.core{align-items:center;background:var(--coral);color:#fff;display:flex;flex-direction:column;grid-row:span 2;justify-content:center;min-height:300px}.core small,.step small{font-size:11px}.core b{font:900 59px Arial,sans-serif;letter-spacing:-.07em;line-height:1;margin:10px}.step{background:var(--white);min-height:149px;padding:22px;position:relative}.step>span{color:var(--coral);font:900 9px Arial,sans-serif}.step h3{font-family:var(--serif);font-size:22px;margin:10px 0 2px}.step:after{color:var(--line);content:"→";position:absolute;right:15px;top:15px}.formula{border:1px solid var(--ink);font:700 clamp(12px,1.6vw,18px) Arial,sans-serif;margin-top:25px;padding:18px 22px}.formula b{color:var(--coral-dark)}.chain{background:var(--ink);color:var(--paper);overflow-x:auto;padding:50px max(22px,calc((100vw - 1180px)/2))}.chain>p{color:var(--coral);font:900 10px Arial,sans-serif;letter-spacing:.18em}.chain ol{display:grid;grid-template-columns:repeat(11,minmax(105px,1fr));list-style:none;margin:30px 0 0;min-width:1170px;padding:0}.chain li{border-left:1px solid #ffffff40;font-size:11px;font-weight:700;min-height:75px;padding:8px 10px;position:relative}.chain li:after{color:var(--coral);content:"→";position:absolute;right:-6px;top:7px}.chain li span{color:var(--coral);display:block;font:900 9px Arial,sans-serif;margin-bottom:9px}.patterns{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.pattern{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;min-height:330px;padding:23px}.pattern:nth-child(4){grid-column:1/2;margin-left:50%}.pattern h3{font:900 24px Arial,sans-serif;letter-spacing:-.05em;line-height:1.15;margin:32px 0 5px}.pattern .jp{color:var(--coral-dark);font-family:var(--serif);font-size:17px;font-weight:700;margin:0 0 15px}.pattern>p{color:var(--muted);font-size:12px;margin:0}.pattern footer{border-top:1px solid var(--line);font-size:11px;font-weight:800;margin-top:auto;padding-top:13px}.pattern footer span{color:var(--olive);display:block;font:900 8px Arial,sans-serif;letter-spacing:.14em}.pattern-no{color:var(--coral-dark);font:900 12px Arial,sans-serif}.roadmap{border-top:1px solid var(--line)}.progress-box{align-items:center;display:flex;gap:14px}.ring{align-items:center;border-radius:50%;display:flex;height:72px;justify-content:center;position:relative;width:72px}.ring:after{background:var(--paper);border-radius:50%;content:"";inset:8px;position:absolute}.ring b{font:900 14px Arial,sans-serif;z-index:1}.progress-box p{color:var(--muted);font-size:10px}.progress-box strong{color:var(--ink);display:block;font:900 21px Arial,sans-serif}.filters{border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto}.filters button{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);font-size:11px;font-weight:800;min-width:78px;padding:12px 15px}.filters button.active{border-bottom-color:var(--coral);color:var(--ink)}.week{align-items:center;border-bottom:1px solid var(--line);display:grid;gap:18px;grid-template-columns:38px 65px 1.25fr 1fr;min-height:132px;padding:18px 0}.week.hidden{display:none}.week.done{opacity:.58}.week.done h3{text-decoration:line-through;text-decoration-color:var(--coral)}.check{align-items:center;background:transparent;border:1px solid var(--ink);display:flex;height:27px;justify-content:center;width:27px}.check.on{background:var(--coral);border-color:var(--coral);color:#fff}.week-no small,.output small{color:var(--muted);display:block;font:900 8px Arial,sans-serif;letter-spacing:.14em}.week-no b{font:900 29px Arial,sans-serif}.tag{border:1px solid currentColor;color:var(--coral-dark);font-size:9px;font-weight:800;padding:3px 6px}.week h3{font-family:var(--serif);font-size:21px;margin:5px 0 2px}.week-main p,.output p{color:var(--muted);font-size:11px;margin:0}.output{border-left:1px solid var(--line);padding-left:18px}.output p{color:var(--ink);font-weight:700;margin-top:4px}.capstone{background:var(--ink);color:var(--paper)}.capstone .index{color:var(--coral)}.capstone .heading>p{color:#ffffff99}.flow{border-bottom:1px solid #ffffff40;border-top:1px solid #ffffff40;display:grid;grid-template-columns:repeat(5,1fr)}.flow article{border-left:1px solid #ffffff40;min-height:205px;padding:22px 17px;position:relative}.flow article>span{color:var(--coral);font:900 9px Arial,sans-serif}.flow article>span:after{color:#ffffff66;content:"→";font-size:18px;position:absolute;right:-8px;z-index:2}.flow article:last-child>span:after{display:none}.flow b{display:block;font:900 18px Arial,sans-serif;margin:36px 0 10px}.flow p{color:#ffffff99;font-size:11px}.metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}.metrics span{border:1px solid #ffffff55;border-radius:22px;font-size:9px;padding:5px 10px}.quiz-grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}.quiz{background:var(--white);border:1px solid var(--line);padding:22px}.quiz:last-child{grid-column:1/-1}.quiz h3{font-family:var(--serif);font-size:17px;margin:0 0 16px}.quiz h3 span{color:var(--coral-dark);display:block;font:900 9px Arial,sans-serif;letter-spacing:.1em}.option{align-items:center;border:1px solid var(--line);display:flex;font-size:11px;gap:10px;margin-top:7px;min-height:42px;padding:7px 10px}.option:has(input:checked){border-color:var(--ink)}.option.correct{background:var(--olive-light);border-color:var(--olive)}.option.wrong{background:#f6d5cd;border-color:var(--coral)}.option input{accent-color:var(--coral)}.answer-note{border-left:3px solid var(--coral);color:var(--muted);display:none;font-size:11px;margin:15px 0 0;padding-left:11px}.quiz-result{text-align:center}.score{align-items:center;background:var(--olive-light);border:1px solid var(--ink);display:none;gap:24px;grid-template-columns:auto 1fr;margin:28px auto 0;max-width:700px;padding:20px 25px;text-align:left}.score b{color:var(--coral-dark);font:900 40px Arial,sans-serif}.score p{font-size:12px;margin:0}.resources{border-top:1px solid var(--line)}.resource{align-items:center;border-bottom:1px solid var(--line);display:grid;gap:22px;grid-template-columns:42px 1fr auto;min-height:92px;padding:14px 8px;text-decoration:none}.resource:hover{background:var(--white)}.resource>span{color:var(--coral-dark);font:900 11px Arial,sans-serif}.resource small{color:var(--olive);display:block;font-size:8px;font-weight:900;letter-spacing:.13em}.resource b{font-family:var(--serif);font-size:17px}.resource p{color:var(--muted);font-size:10px;margin:0}.resource i{border:1px solid var(--ink);border-radius:50%;font-style:normal;padding:3px 8px}.footer{align-items:end;background:var(--coral);color:#fff;display:grid;gap:30px;grid-template-columns:1fr 2fr 1fr;min-height:250px;padding:60px max(22px,calc((100vw - 1180px)/2))}.footer blockquote{font-family:var(--serif);font-size:clamp(22px,3vw,35px);line-height:1.5;margin:0}.footer>a{font-size:11px;font-weight:800;justify-self:end}
+    @media(max-width:850px){.hero{grid-template-columns:1fr}.cover{margin:auto;max-width:500px;width:100%}.patterns{grid-template-columns:repeat(2,1fr)}.pattern:nth-child(4){margin-left:0}.pattern:last-child{grid-column:1/-1}.week{grid-template-columns:34px 58px 1fr}.output{border-left:0;border-top:1px dashed var(--line);grid-column:3;padding:10px 0 0}.flow{grid-template-columns:repeat(3,1fr)}.quiz-grid{grid-template-columns:1fr}.quiz:last-child{grid-column:auto}}
+    @media(max-width:620px){.nav-links,.brand span:last-child{display:none}.shell{padding:75px 17px}.hero{gap:50px;padding-top:65px}.hero h1{font-size:clamp(46px,14vw,70px)}.thesis{grid-template-columns:1fr}.thesis span{min-height:38px}.heading{gap:18px;grid-template-columns:1fr}.loop{grid-template-columns:1fr 1fr}.core{grid-column:1/-1;grid-row:auto;min-height:190px}.step{min-height:135px;padding:16px}.step h3{font-size:18px}.patterns{grid-template-columns:1fr}.pattern,.pattern:nth-child(4),.pattern:last-child{grid-column:auto}.week{grid-template-columns:32px 50px 1fr}.flow{grid-template-columns:1fr}.flow article{border-bottom:1px solid #ffffff40;border-left:0;min-height:145px}.flow b{margin-top:20px}.footer{align-items:start;grid-template-columns:1fr;min-height:320px}.footer>a{justify-self:start}.score{grid-template-columns:1fr}} 
+    @media print{.nav,.cta,.filters,.check,.quiz-result{display:none!important}.shell{max-width:none;padding:35px 18px}.hero{min-height:0;padding-top:35px}.cover,.chain,.capstone,.footer{print-color-adjust:exact}.pattern,.week,.quiz{break-inside:avoid}}
+  </style>
+  <style>
+    .reference-guide{background:var(--olive-light);border:1px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 14px}
+    .reference-guide>div{align-items:center;display:grid;gap:11px;grid-template-columns:28px 1fr;min-height:74px;padding:12px 16px}
+    .reference-guide>div+div{border-left:1px solid var(--ink)}
+    .reference-guide>div>span{align-items:center;background:var(--ink);border-radius:50%;color:var(--paper);display:flex;font:900 10px Arial,sans-serif;height:27px;justify-content:center;width:27px}
+    .reference-guide p{color:var(--muted);font-size:9px;line-height:1.55;margin:0}.reference-guide strong{color:var(--ink);display:block;font-size:11px}
+    .week{min-height:184px}.week-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+    .week-links a{align-items:center;background:var(--white);border:1px solid var(--line);display:inline-flex;font-size:8px;font-weight:700;gap:5px;line-height:1.35;padding:5px 7px;text-decoration:none}
+    .week-links a:hover{background:var(--olive-light);border-color:var(--olive)}.week-links a span{color:var(--coral-dark);font-size:7px;font-weight:900;white-space:nowrap}
+    .week-map{background:var(--coral);color:#fff;display:inline-block;font-size:8px;font-weight:900;margin-bottom:5px;padding:2px 6px}
+    .patterns{grid-template-columns:repeat(6,1fr)}.pattern{grid-column:span 2}.pattern:nth-child(4){grid-column:2/span 2;margin-left:0}.pattern:nth-child(5){grid-column:4/span 2}
+    @media(max-width:850px){.patterns{grid-template-columns:repeat(2,1fr)}.pattern,.pattern:nth-child(4){grid-column:auto;margin-left:0}.pattern:nth-child(5){grid-column:1/-1}}
+    @media(max-width:620px){.reference-guide{grid-template-columns:1fr}.reference-guide>div+div{border-left:0;border-top:1px solid var(--ink)}.patterns{grid-template-columns:1fr}.pattern,.pattern:nth-child(4),.pattern:nth-child(5){grid-column:auto}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><span class="mark">A/12</span><span>AI Agent Study Map</span></a>
+    <nav class="nav-links" aria-label="メインナビゲーション"><a href="#principles">原理</a><a href="#roadmap">12週間</a><a href="#quiz">理解度</a></nav>
+    <button class="print" onclick="window.print()">保存 / 印刷</button>
+  </header>
+
+  <main>
+    <section class="hero shell" id="top">
+      <div>
+        <p class="eyebrow">TOOL-AGNOSTIC LEARNING GUIDE · 2026</p>
+        <h1>ツールではなく、<br><em>原理</em>を学ぶ。</h1>
+        <p class="lead">Claude Code、GitHub Copilot、Codex に共通する設計原則を、12週間で「説明できる・作れる・測れる」知識へ。</p>
+        <a class="cta" href="#roadmap">12週間を始める <span>↓</span></a>
+      </div>
+      <aside class="cover">
+        <div class="cover-label">STUDY EDITION / 01</div>
+        <div class="orbit"><strong>LLM</strong><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div>
+        <div class="stats"><div><b>12</b><span>weeks</span></div><div><b>10–15</b><span>hours / week</span></div><div><b>5</b><span>core patterns</span></div></div>
+      </aside>
+    </section>
+
+    <section class="thesis"><span>CORE THESIS</span><p>成果を左右するのは、モデル名より<strong>「何を文脈にし、どのツール境界と検証ループを設計するか」</strong></p></section>
+
+    <section class="shell" id="overview">
+      <div class="heading"><div><p class="index">01 — BIG PICTURE</p><h2>エージェントは「モデル」ではなく「ループ」</h2></div><p>LLMは中心部品にすぎません。文脈・ツール・実行・検証・権限・観測をひと続きに設計します。</p></div>
+      <div class="loop">
+        <div class="core"><small>CORE</small><b>LLM</b><small>次の行動を判断</small></div>
+        <article class="step"><span>01</span><h3>目標理解</h3><small>何を達成するか</small></article>
+        <article class="step"><span>02</span><h3>文脈構築</h3><small>必要な情報を選ぶ</small></article>
+        <article class="step"><span>03</span><h3>ツール選択</h3><small>能力と権限を照合</small></article>
+        <article class="step"><span>04</span><h3>実行</h3><small>外部世界に作用</small></article>
+        <article class="step"><span>05</span><h3>検証</h3><small>結果を測定</small></article>
+        <article class="step"><span>06</span><h3>反復</h3><small>失敗を次へ戻す</small></article>
+      </div>
+      <p class="formula">Agent = <b>Model</b> + Context + Tools + Execution + Verification + Permissions + Observability</p>
+    </section>
+
+    <section class="chain">
+      <p>LEARNING CHAIN — 左から順に、必要なら前へ戻りながら進む</p>
+      <ol>
+        <li><span>01</span>Python</li><li><span>02</span>数学・ML</li><li><span>03</span>ニューラルネット</li><li><span>04</span>Tokenization</li><li><span>05</span>Transformer</li><li><span>06</span>事前／事後学習</li><li><span>07</span>Prompt・Context</li><li><span>08</span>Tools・MCP</li><li><span>09</span>Agent Loop</li><li><span>10</span>Evals・Safety</li><li><span>11</span>実践</li>
+      </ol>
+    </section>
+
+    <section class="shell" id="principles">
+      <div class="heading"><div><p class="index">02 — PORTABLE PRINCIPLES</p><h2>ツールが変わっても残る、5つの設計原則</h2></div><p>ベンダー固有の操作より先に、この5つを設計のチェックリストとして使います。</p></div>
+      <div class="patterns">
+        <article class="pattern"><span class="pattern-no">01</span><h3>Plan · Act · Verify</h3><p class="jp">計画・実行・検証</p><p>変更方針と成功条件を先に固定。実行後はテストや根拠で結果を確かめる。</p><footer><span>SELF CHECK</span>中間成果物を残せているか？</footer></article>
+        <article class="pattern"><span class="pattern-no">02</span><h3>Context Package</h3><p class="jp">文脈をレイヤー化</p><p>指示、規約、取得した根拠、ユーザー依頼を分離。必要な情報だけを必要な時に渡す。</p><footer><span>SELF CHECK</span>その情報は今、本当に必要か？</footer></article>
+        <article class="pattern"><span class="pattern-no">03</span><h3>Tool Schema</h3><p class="jp">能力の境界を定義</p><p>名前、目的、入出力、失敗時の挙動、権限を明示。曖昧さを schema で狭める。</p><footer><span>SELF CHECK</span>失敗と権限まで設計したか？</footer></article>
+        <article class="pattern"><span class="pattern-no">04</span><h3>Approval Boundary</h3><p class="jp">承認点を先に決める</p><p>ファイル編集、ネットワーク、外部副作用、機密情報を分け、危険度に応じて人の承認を挟む。</p><footer><span>SELF CHECK</span>この操作は取り消せるか？</footer></article>
+        <article class="pattern"><span class="pattern-no">05</span><h3>Eval Flywheel</h3><p class="jp">評価で改善を回す</p><p>成功率、根拠性、形式適合、時間、コストを測り、失敗例を次のテストに加える。</p><footer><span>SELF CHECK</span>良くなったと何で証明する？</footer></article>
+      </div>
+    </section>
+
+    <section class="shell roadmap" id="roadmap">
+      <div class="heading"><div><p class="index">03 — 12 WEEK ROADMAP</p><h2>毎週、必ず成果物を残す</h2></div><div class="progress-box"><div class="ring" id="ring"><b id="percent">0%</b></div><p><strong id="count">0 / 12</strong>完了した週</p></div></div>
+      <div class="filters" aria-label="フェーズで絞り込み"><button class="active" data-phase="すべて">すべて</button><button data-phase="土台">土台</button><button data-phase="原理">原理</button><button data-phase="実装">実装</button><button data-phase="運用">運用</button></div>
+      <div class="reference-guide" aria-label="教材リンクの使い方">
+        <div><span>1</span><p><strong>最初に読む</strong>週の冒頭に15〜30分。全体像だけ掴む。</p></div>
+        <div><span>2</span><p><strong>手を動かす時</strong>成果物を作りながら、必要な章だけ参照する。</p></div>
+        <div><span>3</span><p><strong>仕上げに</strong>成果物の抜けを確認し、説明できる状態にする。</p></div>
+      </div>
+      <div id="weeks">
+        <article class="week" data-week="1" data-phase="土台"><button class="check" aria-label="Week 1を完了"></button><div class="week-no"><small>WEEK</small><b>01</b></div><div class="week-main"><span class="tag">土台</span><h3>数学の再起動</h3><p>確率・統計、線形代数の最小セット</p><div class="week-links"><a href="https://www.3blue1brown.com/lessons/eola-preview/" target="_blank" rel="noreferrer"><span>最初に読む</span>3Blue1Brown 線形代数 ↗</a><a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" rel="noreferrer"><span>手を動かす時</span>Khan Academy 統計 ↗</a></div></div><div class="output"><small>OUTPUT</small><p>期待値・分散・ベクトル演算の自作ノート</p></div></article>
+        <article class="week" data-week="2" data-phase="土台"><button class="check" aria-label="Week 2を完了"></button><div class="week-no"><small>WEEK</small><b>02</b></div><div class="week-main"><span class="tag">土台</span><h3>ML と NN の下地</h3><p>損失、勾配降下、PyTorch の基本</p><div class="week-links"><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noreferrer"><span>最初に読む</span>Google ML Crash Course ↗</a><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html" target="_blank" rel="noreferrer"><span>手を動かす時</span>PyTorch Basics ↗</a></div></div><div class="output"><small>OUTPUT</small><p>2層ニューラルネットワークの notebook</p></div></article>
+        <article class="week" data-week="3" data-phase="原理"><button class="check" aria-label="Week 3を完了"></button><div class="week-no"><small>WEEK</small><b>03</b></div><div class="week-main"><span class="tag">原理</span><h3>LLM の前提理解</h3><p>tokenization、言語モデル、次トークン予測</p><div class="week-links"><a href="https://huggingface.co/learn/llm-course/en/chapter1/1" target="_blank" rel="noreferrer"><span>最初に読む</span>Hugging Face LLM Course ↗</a><a href="https://huggingface.co/docs/transformers/en/tokenizer_summary" target="_blank" rel="noreferrer"><span>手を動かす時</span>Tokenizer Summary ↗</a></div></div><div class="output"><small>OUTPUT</small><p>tokenizer の挙動比較メモ</p></div></article>
+        <article class="week" data-week="4" data-phase="原理"><button class="check" aria-label="Week 4を完了"></button><div class="week-no"><small>WEEK</small><b>04</b></div><div class="week-main"><span class="tag">原理</span><h3>Transformer の骨格</h3><p>self-attention、encoder / decoder、BERT / GPT</p><div class="week-links"><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noreferrer"><span>最初に読む</span>Illustrated Transformer ↗</a><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer"><span>仕上げに</span>原論文 ↗</a></div></div><div class="output"><small>OUTPUT</small><p>Transformer 構造の自分用図解</p></div></article>
+        <article class="week" data-week="5" data-phase="原理"><button class="check" aria-label="Week 5を完了"></button><div class="week-no"><small>WEEK</small><b>05</b></div><div class="week-main"><span class="tag">原理</span><h3>事前学習と事後学習</h3><p>自己教師あり学習、instruction tuning、RLHF、LoRA</p><div class="week-links"><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noreferrer"><span>最初に読む</span>InstructGPT ↗</a><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noreferrer"><span>仕上げに</span>LoRA ↗</a></div></div><div class="output"><small>OUTPUT</small><p>事前学習→SFT→RLHF の比較レポート</p></div></article>
+        <article class="week" data-week="6" data-phase="実装"><button class="check" aria-label="Week 6を完了"></button><div class="week-no"><small>WEEK</small><b>06</b></div><div class="week-main"><span class="tag">実装</span><h3>Prompt engineering</h3><p>指示、制約、few-shot、構造化出力、失敗分析</p><div class="week-links"><a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noreferrer"><span>最初に読む</span>OpenAI Prompt Guide ↗</a><a href="https://docs.anthropic.com/ja/docs/build-with-claude/prompt-engineering/system-prompts" target="_blank" rel="noreferrer"><span>手を動かす時</span>Anthropic Best Practices ↗</a></div></div><div class="output"><small>OUTPUT</small><p>3種類の prompt template 集</p></div></article>
+        <article class="week" data-week="7" data-phase="実装"><button class="check" aria-label="Week 7を完了"></button><div class="week-no"><small>WEEK</small><b>07</b></div><div class="week-main"><span class="tag">実装</span><h3>Reasoning と ReAct</h3><p>CoT、ReAct、reasoning model、plan-act-verify</p><div class="week-links"><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noreferrer"><span>最初に読む</span>ReAct ↗</a><a href="https://developers.openai.com/api/docs/guides/reasoning-best-practices" target="_blank" rel="noreferrer"><span>仕上げに</span>Reasoning Best Practices ↗</a></div></div><div class="output"><small>OUTPUT</small><p>検証ループを持つ簡単な agent script</p></div></article>
+        <article class="week" data-week="8" data-phase="実装"><button class="check" aria-label="Week 8を完了"></button><div class="week-no"><small>WEEK</small><b>08</b></div><div class="week-main"><span class="tag">実装</span><h3>Tool calling と API</h3><p>function calling、JSON Schema、MCP</p><div class="week-links"><a href="https://developers.openai.com/api/docs/guides/tools" target="_blank" rel="noreferrer"><span>最初に読む</span>OpenAI Tools Guide ↗</a><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noreferrer"><span>手を動かす時</span>MCP Getting Started ↗</a></div></div><div class="output"><small>OUTPUT</small><p>ローカル tool を1個持つミニ agent</p></div></article>
+        <article class="week" data-week="9" data-phase="実装"><button class="check" aria-label="Week 9を完了"></button><div class="week-no"><small>WEEK</small><b>09</b></div><div class="week-main"><span class="tag">実装</span><h3>RAG と context engineering</h3><p>retrieval、chunking、grounding、context selection</p><div class="week-links"><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noreferrer"><span>最初に読む</span>Context Engineering ↗</a><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noreferrer"><span>仕上げに</span>RAG Paper ↗</a></div></div><div class="output"><small>OUTPUT</small><p>repo / docs 向け QA プロトタイプ</p></div></article>
+        <article class="week" data-week="10" data-phase="運用"><button class="check" aria-label="Week 10を完了"></button><div class="week-no"><small>WEEK</small><b>10</b></div><div class="week-main"><span class="tag">運用</span><h3>Evals と tracing</h3><p>成功条件、テストケース、メトリクス、観測</p><div class="week-links"><a href="https://developers.openai.com/api/docs/guides/evals" target="_blank" rel="noreferrer"><span>最初に読む</span>OpenAI Evals Guide ↗</a><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noreferrer"><span>手を動かす時</span>Agents SDK Tracing ↗</a></div></div><div class="output"><small>OUTPUT</small><p>20問の評価セットと score 表</p></div></article>
+        <article class="week" data-week="11" data-phase="運用"><button class="check" aria-label="Week 11を完了"></button><div class="week-no"><small>WEEK</small><b>11</b></div><div class="week-main"><span class="tag">運用</span><h3>セキュリティとコスト</h3><p>sandbox、approval、prompt injection、利用上限</p><div class="week-links"><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noreferrer"><span>最初に読む</span>OWASP LLM Top 10 ↗</a><a href="https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices" target="_blank" rel="noreferrer"><span>手を動かす時</span>MCP Security ↗</a></div></div><div class="output"><small>OUTPUT</small><p>権限マトリクスと運用ポリシー</p></div></article>
+        <article class="week" data-week="12" data-phase="運用"><button class="check" aria-label="Week 12を完了"></button><div class="week-no"><small>WEEK</small><b>12</b></div><div class="week-main"><span class="tag">運用</span><h3>統合プロジェクト</h3><p>QA agent または Issue-to-PR agent の完成</p><div class="week-links"><a href="https://github.com/openai/openai-cookbook" target="_blank" rel="noreferrer"><span>最初に読む</span>OpenAI Cookbook ↗</a><a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noreferrer"><span>手を動かす時</span>Agents Python ↗</a></div></div><div class="output"><small>OUTPUT</small><p>README、デモ、評価結果、改善 backlog</p></div></article>
+      </div>
+    </section>
+
+    <section class="capstone">
+      <div class="shell">
+        <div class="heading"><div><p class="index">04 — CAPSTONE</p><h2>最初の統合課題は、Repository QA Agent</h2></div><p>比較的小さく始められ、RAG・根拠・評価・tracing を一つの課題で学べます。</p></div>
+        <div class="flow">
+          <article><span>01</span><b>INGEST</b><p>README・設計メモ・主要コードを抽出</p></article><article><span>02</span><b>RETRIEVE</b><p>chunking と検索で根拠候補を取得</p></article><article><span>03</span><b>ANSWER</b><p>回答形式と引用元を固定</p></article><article><span>04</span><b>EVALUATE</b><p>20〜30問で hit@k・根拠率を測定</p></article><article><span>05</span><b>TRACE</b><p>失敗した検索と回答を観測</p></article>
+        </div>
+        <div class="metrics"><span>retrieval hit@k</span><span>回答根拠率</span><span>幻覚率</span><span>平均応答時間</span><span>1問あたりコスト</span></div>
+      </div>
+    </section>
+
+    <section class="shell" id="quiz">
+      <div class="heading"><div><p class="index">05 — KNOWLEDGE CHECK</p><h2>5問で、重要概念を確認する</h2></div><p>選択後に採点すると、正解と理由が表示されます。</p></div>
+      <div class="quiz-grid">
+        <article class="quiz" data-answer="1"><h3><span>Q1</span>AIエージェントツールに共通する本質は？</h3><label class="option"><input type="radio" name="q1" value="0">特定ベンダーのUI</label><label class="option"><input type="radio" name="q1" value="1">LLMを中心とする実行・検証ループ</label><label class="option"><input type="radio" name="q1" value="2">巨大なシステムプロンプト</label><p class="answer-note">文脈・ツール・実行・検証・権限・観測を束ねたループが中核です。</p></article>
+        <article class="quiz" data-answer="1"><h3><span>Q2</span>Context engineering の主な目的は？</h3><label class="option"><input type="radio" name="q2" value="0">常に最大量の情報を渡す</label><label class="option"><input type="radio" name="q2" value="1">必要な文脈を選び、適切な時点で渡す</label><label class="option"><input type="radio" name="q2" value="2">プロンプトをできるだけ長くする</label><p class="answer-note">静的な指示と動的な根拠を分け、必要な情報を選別します。</p></article>
+        <article class="quiz" data-answer="0"><h3><span>Q3</span>移植性の高いツール設計で主設計物にするものは？</h3><label class="option"><input type="radio" name="q3" value="0">関数シグネチャと JSON Schema</label><label class="option"><input type="radio" name="q3" value="1">チャット画面の見た目</label><label class="option"><input type="radio" name="q3" value="2">ベンダー固有のショートカット</label><p class="answer-note">入出力と権限境界を schema で持てば、ツール間で再利用しやすくなります。</p></article>
+        <article class="quiz" data-answer="2"><h3><span>Q4</span>Human approval boundary の正しい考え方は？</h3><label class="option"><input type="radio" name="q4" value="0">問題が起きた後に追加する</label><label class="option"><input type="radio" name="q4" value="1">すべての操作で毎回承認する</label><label class="option"><input type="radio" name="q4" value="2">設計時点で危険操作の境界を決める</label><p class="answer-note">操作の可逆性や外部副作用に合わせて、承認点を先に設計します。</p></article>
+        <article class="quiz" data-answer="0"><h3><span>Q5</span>Week 8 以降に特に重視すべき姿勢は？</h3><label class="option"><input type="radio" name="q5" value="0">動くエージェントより測れるエージェント</label><label class="option"><input type="radio" name="q5" value="1">評価より機能数</label><label class="option"><input type="radio" name="q5" value="2">安全性より自動化率</label><p class="answer-note">テスト、tracing、権限、コストまで測れる状態にすると知識を移植できます。</p></article>
+      </div>
+      <div class="quiz-result"><button class="cta" id="grade">採点する</button><div class="score" id="score"><b id="score-num">0 / 5</b><p id="score-text"></p></div></div>
+    </section>
+
+    <section class="shell resources">
+      <div class="heading"><div><p class="index">06 — STARTER LIBRARY</p><h2>まず開く、6つの無料教材</h2></div><p>元レポートの一覧から、各段階の入口を1つずつ選びました。</p></div>
+      <a class="resource" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noreferrer"><span>01</span><div><span class="week-map">WEEK 1–2</span><small>全体像</small><b>Google Machine Learning Crash Course</b><p>MLの基礎を短時間で再起動</p></div><i>↗</i></a>
+      <a class="resource" href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noreferrer"><span>02</span><div><span class="week-map">WEEK 4</span><small>原理</small><b>The Illustrated Transformer</b><p>attention の流れを視覚で理解</p></div><i>↗</i></a>
+      <a class="resource" href="https://huggingface.co/learn/llm-course/en/chapter1/1" target="_blank" rel="noreferrer"><span>03</span><div><span class="week-map">WEEK 3–5</span><small>実装</small><b>Hugging Face LLM Course</b><p>tokenizer から Transformer まで</p></div><i>↗</i></a>
+      <a class="resource" href="https://openai.github.io/openai-agents-python/ja/" target="_blank" rel="noreferrer"><span>04</span><div><span class="week-map">WEEK 7–10</span><small>エージェント</small><b>OpenAI Agents SDK</b><p>handoff・guardrails・tracing</p></div><i>↗</i></a>
+      <a class="resource" href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noreferrer"><span>05</span><div><span class="week-map">WEEK 8</span><small>標準</small><b>Model Context Protocol</b><p>ツール接続の共通設計を学ぶ</p></div><i>↗</i></a>
+      <a class="resource" href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noreferrer"><span>06</span><div><span class="week-map">WEEK 11</span><small>安全性</small><b>OWASP Top 10 for LLM Applications</b><p>主要リスクと対策の基準</p></div><i>↗</i></a>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="brand"><span class="mark">A/12</span><span>AI Agent Study Map</span></div><blockquote>「動くエージェント」より、<br><strong>「測れるエージェント」</strong>を作る。</blockquote><a href="#top">ページ先頭へ ↑</a></footer>
+
+  <script>
+    (() => {
+      const key = "ai-agent-study-progress-standalone-v1";
+      const rows = [...document.querySelectorAll(".week")];
+      let done = [];
+      try { done = JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) {}
+      const render = () => {
+        rows.forEach(row => {
+          const week = Number(row.dataset.week);
+          const active = done.includes(week);
+          row.classList.toggle("done", active);
+          const check = row.querySelector(".check");
+          check.classList.toggle("on", active);
+          check.textContent = active ? "✓" : "";
+          check.setAttribute("aria-pressed", String(active));
+        });
+        const pct = Math.round(done.length / 12 * 100);
+        document.getElementById("percent").textContent = pct + "%";
+        document.getElementById("count").textContent = done.length + " / 12";
+        document.getElementById("ring").style.background = `conic-gradient(var(--coral) ${pct}%,var(--line) ${pct}% 100%)`;
+        try { localStorage.setItem(key, JSON.stringify(done)); } catch (_) {}
+      };
+      rows.forEach(row => row.querySelector(".check").addEventListener("click", () => {
+        const week = Number(row.dataset.week);
+        done = done.includes(week) ? done.filter(n => n !== week) : [...done, week].sort((a,b) => a-b);
+        render();
+      }));
+      document.querySelectorAll(".filters button").forEach(button => button.addEventListener("click", () => {
+        document.querySelectorAll(".filters button").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        rows.forEach(row => row.classList.toggle("hidden", button.dataset.phase !== "すべて" && row.dataset.phase !== button.dataset.phase));
+      }));
+      document.getElementById("grade").addEventListener("click", () => {
+        const quizzes = [...document.querySelectorAll(".quiz")];
+        if (quizzes.some(q => !q.querySelector("input:checked"))) { alert("5問すべてに回答してください。"); return; }
+        let points = 0;
+        quizzes.forEach(q => {
+          const answer = q.dataset.answer;
+          const selected = q.querySelector("input:checked");
+          if (selected.value === answer) points++;
+          q.querySelectorAll(".option").forEach(label => {
+            const input = label.querySelector("input");
+            label.classList.toggle("correct", input.value === answer);
+            label.classList.toggle("wrong", input.checked && input.value !== answer);
+          });
+          q.querySelector(".answer-note").style.display = "block";
+        });
+        document.getElementById("score-num").textContent = points + " / 5";
+        document.getElementById("score-text").textContent = points === 5 ? "満点です。設計原則を実践課題で使ってみましょう。" : points >= 3 ? "よく理解できています。解説を見て弱点だけ復習しましょう。" : "原理と5つの設計原則をもう一度確認しましょう。";
+        document.getElementById("score").style.display = "grid";
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
